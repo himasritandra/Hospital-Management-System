@@ -1,0 +1,52 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Hospital Backend",
+			"type": "shell",
+			"command": "C:\\fullstackproject\\Hospital-Management-System\\backend\\venv\\Scripts\\python.exe",
+			"options": {
+				"cwd": "C:\\fullstackproject\\Hospital-Management-System\\backend"
+			},
+			"args": [
+				"manage.py",
+				"runserver",
+				"127.0.0.1:8001"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Start Hospital Frontend",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d C:\\fullstackproject\\Hospital-Management-System\\frontend && npm run dev -- --host 127.0.0.1"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Run Hospital Backend 8001",
+			"type": "shell",
+			"command": "C:\\fullstackproject\\Hospital-Management-System\\backend\\venv\\Scripts\\python.exe",
+			"args": [
+				"manage.py",
+				"runserver",
+				"127.0.0.1:8001"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Run Hospital Backend Port 8001",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"cd /d C:\\fullstackproject\\Hospital-Management-System\\backend && .\\venv\\Scripts\\python.exe manage.py runserver 127.0.0.1:8001"
+			],
+			"isBackground": true
+		}
+	]
+}

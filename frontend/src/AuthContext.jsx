@@ -21,18 +21,20 @@ export function AuthProvider({ children }) {
     }
     init();
   }, []);
+const login = async (username, password) => {
+  const res = await api.post('/login/', {
+    username,
+    password
+  });
 
-  const login = async (username, password) => {
-    const res = await api.post('/login/', { username, password });
-    setUser(res.data);
-    return res.data;
-  };
+  setUser(res.data);
+  return res.data;
+};
 
-  const register = async (data) => {
-    const res = await api.post('/register/', data);
-    setUser(res.data);
-    return res.data;
-  };
+ const register = async (data) => {
+  const res = await api.post('/register/', data);
+  return res.data;
+};
 
   const logout = async () => {
     await api.post('/logout/');

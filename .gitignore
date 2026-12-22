@@ -1,6 +1,11 @@
-venv/
-node_modules/
+# Environment variables
+backend/.env
+
+# Python generated files
 __pycache__/
-*.pyc
-.env
-db.sqlite3git remote -v
+*.py[cod]
+
+# Virtual environment
+venv/
+env/
+.venv/

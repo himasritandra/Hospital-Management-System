@@ -39,27 +39,46 @@ class Patient(models.Model):
         ('female', 'Female'),
         ('other', 'Other'),
     ]
+    BLOOD_GROUP_CHOICES = [
+        ('A+', 'A+'), ('A-', 'A-'),
+        ('B+', 'B+'), ('B-', 'B-'),
+        ('AB+', 'AB+'), ('AB-', 'AB-'),
+        ('O+', 'O+'), ('O-', 'O-'),
+    ]
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='patient')
     age = models.PositiveIntegerField(null=True, blank=True)
     gender = models.CharField(max_length=10, choices=GENDER_CHOICES, blank=True)
+    date_of_birth = models.DateField(null=True, blank=True)
+    blood_group = models.CharField(max_length=3, choices=BLOOD_GROUP_CHOICES, blank=True)
+    address = models.TextField(blank=True)
 
     def __str__(self):
         return self.user.get_full_name() or self.user.username
 
 
+
 class Slot(models.Model):
-    doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE, related_name='slots')
+    doctor = models.ForeignKey(
+        Doctor,
+        on_delete=models.CASCADE,
+        related_name='slots'
+    )
+    slot_number = models.PositiveIntegerField()
     date = models.DateField()
     start_time = models.TimeField()
     end_time = models.TimeField()
     is_booked = models.BooleanField(default=False)
 
     class Meta:
-        unique_together = ('doctor', 'date', 'start_time')
-        ordering = ['date', 'start_time']
+        unique_together = (
+            ('doctor', 'date', 'start_time'),
+            ('doctor', 'slot_number')
+        )
+        ordering = ['doctor', 'slot_number']
 
     def __str__(self):
-        return f"{self.doctor} - {self.date} {self.start_time}"
+        return f"{self.doctor} - Slot {self.slot_number} - {self.date} {self.start_time}"
+
 
 
 class Appointment(models.Model):

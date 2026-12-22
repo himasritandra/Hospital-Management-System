@@ -13,18 +13,31 @@ export default function Login() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setSubmitting(true);
-    try {
-      await login(form.username, form.password);
-      navigate('/dashboard');
-    } catch (err) {
-      setError(err.response?.data?.error || 'Login failed. Please try again.');
-    } finally {
-      setSubmitting(false);
-    }
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+  setError('');
+  setSubmitting(true);
+
+  try {
+    const username = form.username.trim();
+
+    await login(username, form.password);
+
+    alert('Login successful!');
+    navigate('/dashboard', { replace: true });
+
+  } catch (err) {
+    console.log('Login status:', err.response?.status);
+    console.log('Login response:', err.response?.data);
+
+    setError(
+      err.response?.data?.error ||
+      'Invalid username or password. Please try again.'
+    );
+  } finally {
+    setSubmitting(false);
+  }
+
   };
 
   return (
